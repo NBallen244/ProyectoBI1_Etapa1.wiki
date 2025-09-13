@@ -69,5 +69,22 @@ Nuevamente, la unica inconsistencia que podríamos ver dadas las dos variables q
 
 ### Preparación de Datos
 
+Con tal de convertir los datos de texto a una representación numérica, tal que estos puedan ser procesados por los algoritmos de clasificación que usaremos más adelante, usaremos el modelo **Bag of Words** o bolsa de palabras visto en claso, partiendo de la variación con la Matriz TF-IDF (ajustandonos a la tendencia en lo que preración de textos refieron).
 
+Para seguir con esta estrategía, primero identificaremos las palabras más importantes o relevantes dentro de la totalidad de los textos, lo que implicará una identificación y limpieza de las palabras menos relevantes con tal de terminar unicamente con las más relevantes.
 
+#### Tokenización de los textos
+Para empezar, tokenizaremos los textos de cada registro en listas de palabras minúsculas, descartando las denominadas "stopwords", es decir, palabras como artículos, preposiciones, entre otras elementos gramaticales que no contienen valor semántico alguno. Esto significa que no tendrían significado alguno que relacionar con la categoría, y, por el contrario, afectaría negativamente a los modelos desarrollados.
+
+<img width="452" height="401" alt="image" src="https://github.com/user-attachments/assets/298fbb1f-c9cf-4bb5-b4a3-f305b72a83ce" />
+<img width="609" height="100" alt="image" src="https://github.com/user-attachments/assets/ac08287b-5533-4bfb-914a-ce7dcd57b5ed" />
+
+Vease que, tras la eliminación de las stopwords y posibles signos de puntuación, reducimos en casi la mitad la cantidad de palabras totales entre todos los textos.
+
+Aun así, seguimos teniendo muchas palabras que, si bien sabemos son repeticiones, no dejan de ser un grán cantidad que muy seguramente entre variaciones de género y cantidad extenderá nuestra matriz TF-IDF horizontalmente. Con tal de reducir aun más nuestra bolsa de palabras y obtener modelos más concisos, decidimos hacer una lematización de todos los tokens obtenidos, reduciendo la variedad de palabras a un misma raiz morfológica común, siendo esta la palabra que al final se usara en el vocabulario de nuestros modelos y en la matriz TF-IDF.
+
+#### Lematizar/Stemming
+
+Para reducir el número posible de palabras a incluir en el diccionario de la matriz TF-IDF, así como asegurar precisión bajo el contexto de cada opinión, nos decidimos por recurrir a la lematización. Esto no solo asegura una reducción de palabras a una misma raíz semántica, sino que también permite (si bien no se solicitó), identificar y comprender los palabras que se atribuyen a cada categoría en algunos modelos (algo dificil de hacer con stemming, siendo que las raizes morfológicas que ofrece aveces ni siquiera son palabras).
+
+A falta de un lematizador en idioma español en la librería nltk, recurrimos a otra librería: [Stanza](https://stanfordnlp.github.io/stanza/lemma.html), desarrollada por la Universidad de StandFord
