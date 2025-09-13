@@ -13,6 +13,7 @@ El siguiente notebook servirá como informe preliminar de la primera etapa de nu
 - Seccion 3: Construcción y evaluacion de modelos
 - Seccion 4: Revisión de Resultados
 
+** NOTA: Informe con codigo y despligue cargado en el repositorio como cuaderno de python .ipynb: [Proyecto-Cuaderno de Python]() **
 ## Caso
 Uno de los mayores desafíos en este proceso es el análisis de información textual  proveniente de distintas fuentes vinculadas a la planificación participativa territorial. Esta  tarea demanda recursos significativos y expertos capaces de relacionar los contenidos con  los ODS. Contar con este conocimiento permitiría tomar decisiones más informadas basadas  en la opinión ciudadana, orientando las políticas públicas hacia el cumplimiento de la Agenda 2030
 
@@ -144,4 +145,38 @@ Las salidas de este paso son:
 - `X_train_bal`, `y_train_bal`: entrenamiento balanceado.  
 - `X_val`, `y_val`: validación sin balancear.  
 - `X_test`: conjunto sin etiquetas.
+
+Adicionalmente, para mayor seguridad en nuestros resultados, haremos uso del GridSearchCv para probar diferentes hiperparámetros, con tal de encontrar aquel que priorize un mejor F1-Score, que es el objetivo que tenemos para los modelos. Haremos esta búsqueda con hasta 20 particiones, siendo que numeros mayores representaron demoras considerables en la extracción de los hiperparámetros.
+
+### Modelo con Arboles de Decisión (Nicolas Ballen)
+
+Un algoritmo de clasificación con árbol de decisión divide recursivamente los datos haciendo en base a comparaciones de sus variables de decisión para formar subgrupos cada vez más homogéneos (cada vez siendo mas de la misma categoría) y terminar en hojas que asignan una clase. En cada paso elige la mejor partición según una métrica de impureza (por ejemplo, Gini o entropía). Para implementarlo, usaremos la implementacion DecisionTreeClassifier de sklearn.
+
+#### Paso 1-Construcción inicial del modelo
+Mediante la librería de sklearn.tree, nos servimos para construir lo que la librería define como un DecisionTreetClassifier(), una clase equivalente al arbol de decisiones que constituye a este algoritmo.
+
+#### Paso 2-Definicion de Hiperparametros
+
+Para el caso de los arboles de decisión, tenemos 3 hiperparametros para considerar:
+
+* **Criterio**: Bajo que criterio se valorarán los datos de una variable (entropía o coeficiente de gini)
+* **Profundidad maxima**: Que tan bajo se dividirá el árbol. Dado que decidimos tratar con un vocabulario tan grande que dividiría el arbol indefinidamente, haciendolo absurdamente pesado, asumiremos una profundidad maxima de hasta 20 niveles, es decir, 2 a la 20 (es decir casí una MB asumiendo que cada nodo fuera de 1 byte). Esto de igual forma probando profundidades menores con tal de evitar el overfitting.
+* **Muestra mínima para separación**: Mínimo de una muestra necesario para poder dividir el nodo padre a otros dos hijos. Por defecto asumimos 2 como suficiente. Sin embargo, como ello resultaría en divisiones constantes hasta hojas de 1 registro (overfit), probaremos también con valores mayores que no dividan tanto los 2436 registros (balanceados).
+
+<img width="684" height="136" alt="image" src="https://github.com/user-attachments/assets/07655b36-0b7b-41b5-8a09-a7fbcd794068" />
+
+#### Paso 3- Validación cruzada para el mejor modelo:
+
+Para terminar, haremos una validación cruzada para probar todos los hiperparametros, y con ello definir el mejor modelo a nuestro alcance. Usando la herramienta GridSearchCV de sklearn, se encontraron los siguientes hiperparámetros:
+
+<img width="526" height="39" alt="image" src="https://github.com/user-attachments/assets/ce521716-3acc-4b23-b463-df19704cca6c" />
+
+#### Paso 4 Revision de Resultados
+
+Ya con un modelo optimizado para el f1-score, todo lo que hicimos fue generar un reporte tras entrenar el modelo correspondiente, haciendo la validación comparando los datos reales de nuestra matriz TF-IDF (val) con las predicciones obtenidas por el mejor modelo de arbol de decisión obtenido. Tanto con los datos de validación como con los de entrenamiento, estos fueron los resultados mediante el classification_report (reporte de classificacion) de sklearn:
+
+<img width="432" height="205" alt="image" src="https://github.com/user-attachments/assets/b512b6a9-5f5d-4df0-85fb-3a50d738093d" />
+<img width="423" height="188" alt="image" src="https://github.com/user-attachments/assets/50bd2eb2-d44f-419e-a013-70c7e01c564a" />
+
+Como podemos ver, para un primer modelo, el algoritmo de árboles de decisión arrojo buenos resultados, obteniendo un f1_score promedio de 99% en los datos de entrenamiento, y 89% en los datos de validación.
 
