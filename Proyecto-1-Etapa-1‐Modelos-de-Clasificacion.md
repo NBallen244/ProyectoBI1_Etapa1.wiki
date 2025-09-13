@@ -25,6 +25,7 @@ El UNFPA busca desarrollar un proyecto conjunto con ustedes, cuyo objetivo princ
 ## Seccion 2: Entendimiento y Preparación de Datos
 
 ### Carga de Datos
+
 <img width="508" height="453" alt="image" src="https://github.com/user-attachments/assets/6750c7c3-a357-470e-ba89-56d65c167764" />
 
 <img width="448" height="446" alt="image" src="https://github.com/user-attachments/assets/4e321015-078b-4a86-9ca2-560258a3b7b5" />
@@ -37,10 +38,13 @@ Adicionalmente sabemos que las transformaciones y modelos mas adelante se guíar
 
 #### Perfilamiento
 Dado que contamos en un principio con una unica variable explicativa, decidimos revisar las características de esta, siendo de un texto la longitud del mismo en caracteres y su número de palabras.
+
 <img width="241" height="688" alt="image" src="https://github.com/user-attachments/assets/dd9a0c2e-dbeb-406b-9a97-670d3cd6a4f1" />
+
 En primer lugar, notamos que, ignorando los labels (que sabemos son 1, 3 o 4, siendo esta la variable objetivo), ambos sets de datos tienen textos que por el enunciado sabemos representan opiniones sobre objetivos de desarrollo sostenibles, variando entre 303 y 1492 caracteres de longitud, así como de 41 a 260 palabras.
 
 A continuación, veremos a mas detalles las distribuciones de estas últimas dos medidas, vistas desde cada categoría en los datos de entrenamiento. Esto con la intencion de identificar posibles sesgos o desbalances en los textos mismos entre las diferentes clases.
+
 <img width="668" height="650" alt="image" src="https://github.com/user-attachments/assets/eaa52d71-3920-4ee2-a250-25d8c69492c4" />
 <img width="668" height="701" alt="image" src="https://github.com/user-attachments/assets/7d5cfcb3-ccac-483d-a766-90d65d3aac07" />
 
@@ -53,12 +57,18 @@ Ahora bien, algo que si nos preocupa es un posible desbalance en los datos, sien
 #### Análisis de Calidad
 
 ##### Completitud
+
 <img width="347" height="308" alt="image" src="https://github.com/user-attachments/assets/744e84ab-136c-4193-8c68-93485c17082e" />
+
 No se presentaron vacíos en los datos de entrenamiento, ni en los de prueba. 
 Vemos entonces que en ambos casos hay un cumplimiento total de la completitud.
+
 ##### Unicidad
+
 <img width="391" height="79" alt="image" src="https://github.com/user-attachments/assets/f69df660-dad3-47cb-887f-3ec98cd31b12" />
+
 Nuevamente, no se identificaron duplicados en ningun set de datos de ningun tipo, por lo que ya hay un cumplimiento total de la unicidad
+
 ##### Validez
 La única invalidez que podemos identificar dadas las llaves que hay dentro de los sets de datos sería la presencia de una categoría diferente a 1, 3 o 4, siendo esta la única aclaración por parte del enunciado en cuanto a los valores ha tener en una variable (lo cual corroboramos con los conteos por categoría anteriormente, con este identificando unicamente estas 3 categorías al momento de agrupar y contar los registros).
 
