@@ -31,7 +31,9 @@ El UNFPA busca desarrollar un proyecto conjunto con ustedes, cuyo objetivo princ
 <img width="448" height="446" alt="image" src="https://github.com/user-attachments/assets/4e321015-078b-4a86-9ca2-560258a3b7b5" />
 
 En un principio, vemos que tenemos 2424 registros completos de texto y labels/etiquetas en entrenamiento, al mismo tiempo que textos en español en los datos de prueba. Para facilitar el manejo mas adelante, cambiamos el tipo de datos de los textos de objeto a texto.
+
 <img width="416" height="492" alt="image" src="https://github.com/user-attachments/assets/53c69959-7e46-40c1-8ebc-fae1ae5722e6" />
+
 Adicionalmente sabemos que las transformaciones y modelos mas adelante se guíaran por un mismo tipo de variables. Para evitar confusiones, homologamos la columna de Textos_español de prueba por textos como en los de entrenamiento.
 
 ### Entendimiento
@@ -95,6 +97,51 @@ Aun así, seguimos teniendo muchas palabras que, si bien sabemos son repeticione
 
 #### Lematizar/Stemming
 
-Para reducir el número posible de palabras a incluir en el diccionario de la matriz TF-IDF, así como asegurar precisión bajo el contexto de cada opinión, nos decidimos por recurrir a la lematización. Esto no solo asegura una reducción de palabras a una misma raíz semántica, sino que también permite (si bien no se solicitó), identificar y comprender los palabras que se atribuyen a cada categoría en algunos modelos (algo dificil de hacer con stemming, siendo que las raizes morfológicas que ofrece aveces ni siquiera son palabras).
+Para reducir el número posible de palabras a incluir en el diccionario de la matriz TF-IDF, así como asegurar precisión bajo el contexto de cada opinión, nos decidimos por recurrir a la lematización. Esto no solo asegura una reducción de palabras a una misma raíz semántica, sino que también permite (si bien no se solicitó), identificar y comprender los palabras que se atribuyen a cada categoría en algunos modelos (algo dificil de hacer con stemming, siendo que las raizes morfológicas que ofrece aveces ni siquiera son palabras). A falta de un lematizador en idioma español en la librería nltk, recurrimos a otra librería: [Stanza](https://stanfordnlp.github.io/stanza/lemma.html), desarrollada por la Universidad de StandFord. 
 
-A falta de un lematizador en idioma español en la librería nltk, recurrimos a otra librería: [Stanza](https://stanfordnlp.github.io/stanza/lemma.html), desarrollada por la Universidad de StandFord
+Sin embargo, notamos al momento de intentar lematizar los tokens de todos los textos, notamos la alta complejidad de los algoritmos de lematización, resultando altamente lento al momento de lematizar en promedio de 100 palabros por cada uno de los 2424 registros. Esto debido al análisis extra que comprende el análisis morfológico y semántico en la lematización, que no se encuentra en el stemming. Por ende, para propositos de este proyecto, recurriremos a stemming de nltk, aunque consideramos que con lematización se obtendrían variables explicativas más lógicas e informativas al final del día.
+
+* SAMPLE:
+
+<img width="766" height="364" alt="image" src="https://github.com/user-attachments/assets/7f7bc3de-1818-4cde-8ef3-b8527ea6a79f" />
+<img width="541" height="95" alt="image" src="https://github.com/user-attachments/assets/144b6658-4b27-4dcc-a310-9f5642e83b70" />
+
+Como podemos ver, gracias al uso del stemming reducimos nuestro vocabulario por casi la mitad.
+
+#### Relevancia por Categoría:
+
+Una de las cuestiones que nos preocupa más adelante (si bien no se nos solicitó dentro de los alcances del modelo a desarrollar) es la identificación de palabras discriminatorias por cada categoría. Esto, por un lado, dado que nos vimos obligados a usar stemming, y, por el otro, que algunos de los modelos que utilizaremos como KNN no discriminan el valor de las variables decisivas por categoría, puesto que ignora la relevancia de las palabras una vez clasificado el texto. Por ende, con tal de tener cierto análisis preliminar al respecto, así como para reducir la complejidad de los modelos descartando varias palabras,queremos la relevancia de los stems o raizes encontradas dentro de los datos de entrenamiento. Esto mediante su frecuencia tanto en la totalidad de los datos como por sus categorías. 
+
+
+<img width="184" height="712" alt="image" src="https://github.com/user-attachments/assets/5718054a-b5cc-40dc-a76b-d847ecc90c95" />
+<img width="567" height="512" alt="image" src="https://github.com/user-attachments/assets/a1c0e5a9-a05b-4575-81ea-b719f12580e0" />
+
+Como podemos ver, entre las 20 raizes mas comunes, se encuentran en el top 5 "educ", "salud" y "pobrez", que, precisamente, podemos asociar a la educación, salud, y pobreza, es decir, ODS 4, 3, y 1 respectivamente. Esto concuerda con el desbalance que vimos previamente en el perfilamiento de datos, habiendo mayor frecuencia en temas de educación (ODS 4).
+
+<img width="586" height="505" alt="image" src="https://github.com/user-attachments/assets/9e23ae4f-630e-4d44-a618-a84442897990" />
+<img width="567" height="504" alt="image" src="https://github.com/user-attachments/assets/34d0dbb4-85d7-4ae4-b366-f040d136418f" />
+<img width="566" height="523" alt="image" src="https://github.com/user-attachments/assets/deed80e9-6e40-41ab-b284-906ba68a242e" />
+
+Ahora bien, reconocemos que mas de 8000 raices de palabras diferentes son demasiadas variables explicativas para un solo modelo, sin decir que muchas de estas palabras seguro se repetiran veces entre las categorías. Con tal de simplificar nuevamente el modelo, a la vez que tomando la significancia de cada clase, armaremos un vocabulario a base de las palabras mas frecuentes de cada categoría, asegurando de evitar palabras repetidas. De manera arbitraria, y en función a otras cantidades probadas durante el proyecto, reduciremos entonces las palabras a alrededor de 100 palabras (50 por categoría que sin repeticiones se redujeron a 105).
+
+#### Construcción Matriz TF_IDF:
+
+Para terminar, construiremos la matriz TF-IDF que servira como el set de variables explicativas para nuestros modelos.
+ * SAMPLE:
+<img width="1444" height="363" alt="image" src="https://github.com/user-attachments/assets/1f348ad2-da72-4718-8b75-1e69319e39c2" />
+
+Adicionalmente, recordemos que existía un desbalance de registros por categoría. Para evitar sesgos por ello en nuestro modelos, aplicaremos el método de oversampling SMOTE mas adelante para evitar sesgos durante los entrenamientos de cada modelo.
+
+## Seccion 3: Construcción y evaluacion de modelos
+
+### Division de entrenamiento y Validacion
+
+Con tal de tener datos de entrenamiento y validación previo al uso de las pruebas, dividiremos nuestros datos de entrenamiento en subconjuntos de entrenamiento y validación para verificar el rendimiento del modelo de arboles a continuación. Adicionalmente, para evitar sesgo en modelo alguno, aplicaremos el método SMOTE sobre los datos de entrenamiento, tal que tengamos igual número de registros de cada categoría mediante registros sintéticos
+
+Por su parte, los datos no etiquetados de los datos de prueba serviran como el test final, con el cual se obtendran las predicciones finales.
+
+Las salidas de este paso son:
+- `X_train_bal`, `y_train_bal`: entrenamiento balanceado.  
+- `X_val`, `y_val`: validación sin balancear.  
+- `X_test`: conjunto sin etiquetas.
+
