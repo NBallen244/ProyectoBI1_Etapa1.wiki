@@ -194,7 +194,8 @@ Posteriormente, se evalúa con la función evaluar_knn, obteniendo métricas de 
 <img width="444" height="393" alt="image" src="https://github.com/user-attachments/assets/f24a927b-4f6a-4771-81bb-8ba6c7255c40" />
 
 El modelo KNN default con normalización L2 funciona muy bien en este problema, con una precisión global superior al 92% y excelente capacidad de discriminación entre clases.
-<img width="974" height="1234" alt="image" src="https://github.com/user-attachments/assets/45164547-057a-46eb-91f9-88b8c2f54ea1" />
+<img width="946" height="500" alt="image" src="https://github.com/user-attachments/assets/26b49572-ac97-4ac4-be2b-3056fbba24f7" />
+<img width="456" height="394" alt="image" src="https://github.com/user-attachments/assets/7b74961a-29e6-4306-9201-87938484e649" />
 Este KNN con p=2 logra un rendimiento aceptable (86% accuracy) y buena discriminación (AUC 0.96), pero es menos balanceado que el modelo default. Su principal debilidad es la confusión entre clases 1 y 3, lo que baja la precisión de clase 1 y el recall de clase 3.
 <img width="1420" height="82" alt="image" src="https://github.com/user-attachments/assets/a69566d4-56dc-4ba0-b216-da01e64b5372" />
 <img width="1026" height="502" alt="image" src="https://github.com/user-attachments/assets/ee5d00af-1d90-4fc1-b586-bdb4d5fa8980" />
