@@ -206,7 +206,7 @@ Con k=31, el KNN pierde precisión global (85%) frente a valores menores de k, a
 <img width="433" height="394" alt="image" src="https://github.com/user-attachments/assets/62130ec4-4572-4ab5-97a8-c64d2797f0a6" />
 El modelo ajustado con GridSearch (k=15, distancia Manhattan, pesos por distancia) ofrece un equilibrio óptimo entre precisión y recall, logrando más del 90% de exactitud
 
-En conclusion tenemos que el Mejor score de CV (F1-macro, train): 0.952 en el modelo KNN
+## En conclusion tenemos que el Mejor score de CV (F1-macro, train): 0.952 en el modelo KNN
 
 
 
