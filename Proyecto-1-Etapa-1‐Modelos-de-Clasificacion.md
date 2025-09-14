@@ -277,4 +277,23 @@ El análisis de frecuencia de términos/Raices permitió extraer raíces léxica
 
 A partir de esta información, la organización puede plantear estrategias focalizadas: por ejemplo, diseñar programas que fortalezcan la protección social para hogares vulnerables (ODS 1), mejorar la cobertura de servicios de salud mental (ODS 3), e implementar planes de capacitación docente y acceso a infraestructura educativa (ODS 4). La utilidad de este análisis radica en que permite priorizar acciones basadas en evidencia ciudadana.
 
+c) Exportacion de las predicciones ubicadas en: [Predicciones en Pruebas](https://github.com/NBallen244/ProyectoBI1_Etapa1/blob/main/predicciones_multinomialNB.xlsx)
+
+d) **video explicativo**
+
 ## Seccion 5: Aportes de Miembros del Equipo
+
+Para finalizar, y en reconocimiento de los aportes que cada miembro tuvo en el proyecto, a continuación identificaremos que partes y roles tuvieron cada uno en la elaboración del mismo, así como el puntaje asociado a dicho aporte:
+
+### Puntuaciones
+
+* Nicolas Ballen (202310273): Sirvió como guía del proyecto, coordinando reuniones entre los miembros con tal de delegar trabajos y asegurar su unión. La totalidad de la seccion 2 (entendimiento y preparación de textos) y el modelado con el algoritmo de árboles fueron sus principales responsabilidades. También se encargó del registro de este informe en la wiki actual, así como de su publicación. Diremos por ello que fue lider de proyecto, así como de datos dada la preparación que hubo de los mismos. Ante las circunstancias estuvo al tanto de los avances de cada miembro, así como de la calidad de los mismo dentro de lo posible para todos.
+-->45 puntos
+* Carlos Poveda (202315546): Responsable de la seccion 4 (análisis de resultados), y el modelado mediante KNN, diremos que asumió la posición como lider de analítica. Como parte de la sección 4, se hizo responsable de la presentación de nuestros hallazgos mediante la elaboración del video explicativo. Se presentaron ciertas dificultades de comunicación, las cuales derivaron en ciertas complicaciones al momento de implementar su algoritmo. Aun así, mantuvo dentro de los tiempo compromiso que permitieron eventualmente dar con modelo presentable, así como el video para presentarlo,
+--> 20 puntos
+* Camilo Sanchez(202113020): Responsable de la seccion 1 (documentacion de aprendizaje automático), así como del modelo orientado a Bayes, diremos que asumio el rol de lider de negocio parcialmente, en tanto la sección 1 comprendio una explicación o reconocimiento de valor para el negocio mediante la aplicación de nuestros modelos de aprendizaje supervisado, así como los aportes que el negocio tuvo para hacer dichos modelos posibles. Se cumplió con la totalidad de sus deberes, aceptando cambios propuestos.
+-->35 puntos
+
+### Cosas por mejorar
+
+Debemos reconocer que, bien por saturación de trabajo mal organizado ajeno al proyecto, como por dificultades en la realización de reuniones constantes y estructuradas, el desarrollo del proyecto sufrio varias complicaciones y deficiencias. Reconocemos como se ve en los puntos que no se pudo asegurar una repartición completamente equitativa de los trabajos a realizar, especialmente por avances independientes acelerados por las fechas de entrega. También reconocemos cierta arbitrariedad en la selección de algunas opciones de hiperparámetros, siendo que buscabamos variedad de opciones que, al final del día, nos ofrecieran mejores métricas. Adicionalmente, ciertos errores de comunicación dificultaron la implementación de KNN, dando métricas dudosas posiblemente diferente al F1_score (de ahí que prefirieramos Bayes). En pocas palabras, reconocemos las falencias que el proyecto pudo tener de nuestra parte por la falta de comunicación, por lo cual, a futuro y deseablemente con mas tiempo, recomendaríamos tener mas espacios de intercambio de ideas, evitando malentendidos y superposición de deberes de otras áreas.
