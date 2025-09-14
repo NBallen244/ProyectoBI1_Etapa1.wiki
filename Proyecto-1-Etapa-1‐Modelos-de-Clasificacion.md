@@ -181,7 +181,7 @@ Ya con un modelo optimizado para el f1-score, todo lo que hicimos fue generar un
 <img width="513" height="436" alt="image" src="https://github.com/user-attachments/assets/32849c11-7fcd-4cf5-a2eb-4e115bba2511" />
 
 
-Como podemos ver, para un primer modelo, el algoritmo de árboles de decisión arrojo buenos resultados, obteniendo un f1_score promedio de 99% en los datos de entrenamiento, y 89% en los datos de validación.
+Como podemos ver, para un primer modelo, el algoritmo de árboles de decisión arrojo buenos resultados, obteniendo un f1_score promedio de 98% en los datos de entrenamiento, y 91% en los datos de validación.
 
 ### Modelo con KNN (Vecinos cercanos) (Carlos Poveda)
 
