@@ -183,3 +183,10 @@ Ya con un modelo optimizado para el f1-score, todo lo que hicimos fue generar un
 
 Como podemos ver, para un primer modelo, el algoritmo de árboles de decisión arrojo buenos resultados, obteniendo un f1_score promedio de 99% en los datos de entrenamiento, y 89% en los datos de validación.
 
+### Modelo con KNN (Vecinos cercanos) (Carlos Poveda)
+
+### Modelo con Bayes Ingenuos (Camilo Sanchez)
+
+### Seccion 4: Revision de Resultados
+
+## Seccion 5: Aportes de Miembros del Equipo
