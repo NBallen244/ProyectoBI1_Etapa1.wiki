@@ -184,6 +184,34 @@ Ya con un modelo optimizado para el f1-score, todo lo que hicimos fue generar un
 Como podemos ver, para un primer modelo, el algoritmo de árboles de decisión arrojo buenos resultados, obteniendo un f1_score promedio de 98% en los datos de entrenamiento, y 91% en los datos de validación.
 
 ### Modelo con KNN (Vecinos cercanos) (Carlos Poveda)
+La función evaluar_knn entrena un modelo KNN y evalúa su rendimiento con métricas como accuracy, AUC y el reporte de clasificación.
+Genera además la matriz de confusión para identificar aciertos y errores por la clase.
+
+Se construye un pipeline que primero normaliza los datos con la norma L2 y luego aplica el clasificador KNN con parámetros por defecto (k=5 y distancia euclídea).
+Posteriormente, se evalúa con la función evaluar_knn, obteniendo métricas de desempeño, la matriz de confusión y gráficas de validación.
+<img width="932" height="498" alt="image" src="https://github.com/user-attachments/assets/f2022842-f562-4b05-bf29-12eba5862419" />
+
+<img width="444" height="393" alt="image" src="https://github.com/user-attachments/assets/f24a927b-4f6a-4771-81bb-8ba6c7255c40" />
+
+El modelo KNN default con normalización L2 funciona muy bien en este problema, con una precisión global superior al 92% y excelente capacidad de discriminación entre clases.
+<img width="974" height="1234" alt="image" src="https://github.com/user-attachments/assets/45164547-057a-46eb-91f9-88b8c2f54ea1" />
+Este KNN con p=2 logra un rendimiento aceptable (86% accuracy) y buena discriminación (AUC 0.96), pero es menos balanceado que el modelo default. Su principal debilidad es la confusión entre clases 1 y 3, lo que baja la precisión de clase 1 y el recall de clase 3.
+<img width="1420" height="82" alt="image" src="https://github.com/user-attachments/assets/a69566d4-56dc-4ba0-b216-da01e64b5372" />
+<img width="1026" height="502" alt="image" src="https://github.com/user-attachments/assets/ee5d00af-1d90-4fc1-b586-bdb4d5fa8980" />
+<img width="532" height="394" alt="image" src="https://github.com/user-attachments/assets/88c30f43-20b5-4c69-b771-b852197c7c4c" />
+Con k=31, el KNN pierde precisión global (85%) frente a valores menores de k, aunque mantiene buen AUC
+
+<img width="2016" height="600" alt="image" src="https://github.com/user-attachments/assets/e3b1a615-6939-4fc3-bf29-a5c73a93d867" />
+<img width="433" height="394" alt="image" src="https://github.com/user-attachments/assets/62130ec4-4572-4ab5-97a8-c64d2797f0a6" />
+El modelo ajustado con GridSearch (k=15, distancia Manhattan, pesos por distancia) ofrece un equilibrio óptimo entre precisión y recall, logrando más del 90% de exactitud
+
+En conclusion tenemos que el Mejor score de CV (F1-macro, train): 0.952 en el modelo KNN
+
+
+
+
+
+
 
 ### Modelo con Bayes Ingenuos (Camilo Sanchez)
 
