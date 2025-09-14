@@ -176,7 +176,10 @@ Para terminar, haremos una validación cruzada para probar todos los hiperparame
 Ya con un modelo optimizado para el f1-score, todo lo que hicimos fue generar un reporte tras entrenar el modelo correspondiente, haciendo la validación comparando los datos reales de nuestra matriz TF-IDF (val) con las predicciones obtenidas por el mejor modelo de arbol de decisión obtenido. Tanto con los datos de validación como con los de entrenamiento, estos fueron los resultados mediante el classification_report (reporte de classificacion) de sklearn:
 
 <img width="432" height="205" alt="image" src="https://github.com/user-attachments/assets/b512b6a9-5f5d-4df0-85fb-3a50d738093d" />
+<img width="513" height="427" alt="image" src="https://github.com/user-attachments/assets/1cbad017-1177-4359-943a-440eb4746bdb" />
 <img width="423" height="188" alt="image" src="https://github.com/user-attachments/assets/50bd2eb2-d44f-419e-a013-70c7e01c564a" />
+<img width="513" height="436" alt="image" src="https://github.com/user-attachments/assets/32849c11-7fcd-4cf5-a2eb-4e115bba2511" />
+
 
 Como podemos ver, para un primer modelo, el algoritmo de árboles de decisión arrojo buenos resultados, obteniendo un f1_score promedio de 99% en los datos de entrenamiento, y 89% en los datos de validación.
 
