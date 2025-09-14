@@ -201,6 +201,35 @@ Las salidas de este paso son:
 - `X_val`, `y_val`: validación sin balancear.  
 - `X_test`: conjunto sin etiquetas.
 
+<img width="631" height="200" alt="image" src="https://github.com/user-attachments/assets/4cd666e7-4c45-48b0-8a62-70b51abf88f6" />
+
+
+#### Paso 2 — Naive Bayes Multinomial: entrenamiento y evaluación en *validation*
+
+Se entrena **MultinomialNB** con `X_train_bal` y `y_train_bal`.  
+La evaluación se realiza sobre `X_val` y `y_val` usando **F1-macro** y **F1-weighted**, junto con la matriz de confusión y el *classification report*.  
+
+<img width="438" height="477" alt="image" src="https://github.com/user-attachments/assets/2a66ade3-36de-4e08-bc98-e626e70296aa" />
+
+#### Paso 3 — Naive Bayes Complement: entrenamiento y evaluación en *validation*
+
+En este paso se entrena **ComplementNB**, una variante de Naive Bayes diseñada para mejorar el desempeño en escenarios con clases desbalanceadas.  
+El entrenamiento se realiza con `X_train_bal` y `y_train_bal`, y la evaluación con `X_val` y `y_val`.  
+
+Se calculan las métricas **F1-macro** y **F1-weighted**, además de la matriz de confusión y el *classification report*, con el fin de compararlo contra los resultados obtenidos en el Paso 2 con MultinomialNB.
+
+<img width="453" height="480" alt="image" src="https://github.com/user-attachments/assets/27526995-0ac6-4281-a793-c7e44f237cc7" />
+
+
+Paso 4 — Comparación de variantes de Naive Bayes
+Se comparan las métricas obtenidas en validación para las dos variantes de Naive Bayes probadas:
+
+MultinomialNB
+ComplementNB
+Esto permite observar cuál de los dos enfoques resulta más adecuado en el contexto del proyecto.
+
+<img width="322" height="111" alt="image" src="https://github.com/user-attachments/assets/d73f5502-60fd-44de-8547-9fd7c678d716" />
+
 
 
 ### Seccion 4: Revision de Resultados
