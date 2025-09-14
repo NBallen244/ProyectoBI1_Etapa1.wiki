@@ -13,7 +13,7 @@ El siguiente notebook servirá como informe preliminar de la primera etapa de nu
 - Seccion 3: Construcción y evaluacion de modelos
 - Seccion 4: Revisión de Resultados
 
-** NOTA: Informe con codigo y despligue cargado en el repositorio como cuaderno de python .ipynb: [Proyecto-Cuaderno de Python]() **
+** NOTA: Informe con codigo y despligue cargado en el repositorio como cuaderno de python .ipynb: [Proyecto-Cuaderno de Python](https://github.com/NBallen244/ProyectoBI1_Etapa1/blob/main/Proyecto_Etapa1.ipynb) **
 ## Caso
 Uno de los mayores desafíos en este proceso es el análisis de información textual  proveniente de distintas fuentes vinculadas a la planificación participativa territorial. Esta  tarea demanda recursos significativos y expertos capaces de relacionar los contenidos con  los ODS. Contar con este conocimiento permitiría tomar decisiones más informadas basadas  en la opinión ciudadana, orientando las políticas públicas hacia el cumplimiento de la Agenda 2030
 
