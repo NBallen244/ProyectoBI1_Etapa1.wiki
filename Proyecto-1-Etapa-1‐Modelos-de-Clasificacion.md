@@ -47,8 +47,9 @@ Dado que contamos en un principio con una unica variable explicativa, decidimos 
 En primer lugar, notamos que, ignorando los labels (que sabemos son 1, 3 o 4, siendo esta la variable objetivo), ambos sets de datos tienen textos que por el enunciado sabemos representan opiniones sobre objetivos de desarrollo sostenibles, variando entre 303 y 1492 caracteres de longitud, así como de 41 a 260 palabras.
 
 A continuación, veremos a mas detalles las distribuciones de estas últimas dos medidas, vistas desde cada categoría en los datos de entrenamiento. Esto con la intencion de identificar posibles sesgos o desbalances en los textos mismos entre las diferentes clases.
+<img width="946" height="500" alt="image" src="https://github.com/user-attachments/assets/26b49572-ac97-4ac4-be2b-3056fbba24f7" />
+<img width="456" height="394" alt="image" src="https://github.com/user-attachments/assets/7b74961a-29e6-4306-9201-87938484e649" />
 
-<img width="668" height="650" alt="image" src="https://github.com/user-attachments/assets/eaa52d71-3920-4ee2-a250-25d8c69492c4" />
 <img width="668" height="701" alt="image" src="https://github.com/user-attachments/assets/7d5cfcb3-ccac-483d-a766-90d65d3aac07" />
 
 Como pudimos ver en las gráficas anteriores, si bien no son exactas, todas las estadísticas de longitud y número de palabras son extremadamente similares entre las tres categorías. No habremos de temer un exceso o falta de palabras que pudiera favorecer o desfavorecer a una categoría en específic.
