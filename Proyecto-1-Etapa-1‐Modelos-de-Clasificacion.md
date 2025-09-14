@@ -261,14 +261,19 @@ Esto permite observar cuál de los dos enfoques resulta más adecuado en el cont
 
 ### Seccion 4: Revision de Resultados
 
+
+#### Análisis de resultados/Respuestas a Enunciado
+
 a. Descripción de los resultados y aporte a los objetivos del negocio
 
-Los modelos implementados (Arboles de decisión, KNN y Naive Bayes) mostraron un desempeño elevado en la clasificación de opiniones ciudadanas asociadas a las ODS 1,3,4, alcanzando métricas de accuracy cercanas al 90% y F1-SCORE por encima de 0,89. los siguientes son los resultados del los modelos
+Los modelos implementados (Arboles de decisión, KNN y Naive Bayes) mostraron un desempeño elevado en la clasificación de opiniones ciudadanas asociadas a las ODS 1,3,4, alcanzando métricas de accuracy cercanas al 90% y F1-SCORE de hasta 93%. los siguientes son los resultados del los modelos
+
 <img width="816" height="258" alt="image" src="https://github.com/user-attachments/assets/0c0e2fa6-52eb-4ae0-8ebe-d027e4f07ee2" />
+
 Estos resultados evidencian que el sistema es capaz de clasificar automáticamente opiniones con un alto grado de confiabilidad, lo que representa una herramienta clave para la organización la posibilidad de analizar grandes volúmenes de información ciudadanas de manera ágil.
 
 b.Palabras identificadas, relacion con ODS y estrategias
-El análisis de frecuencia de términos permitió extraer raíces léxicas fuertemente ligadas a cada ODS. Para el ODS 1 (Fin de la pobreza) destacaron pobrez, ingres, social y niñ; en el ODS 3 (Salud y Bienestar) surgieron salud, atencion, servici, pacient; mientras que en el ODS 4 (Educación de calidad) se repitieron educ, estudi, escuel, docent. Estos patrones confirman que los textos reflejan preocupaciones ciudadanas en torno a ingresos y protección social, acceso y calidad de la atención médica, y formación educativa inclusiva y equitativa.
+El análisis de frecuencia de términos/Raices permitió extraer raíces léxicas fuertemente ligadas a cada ODS. Para el ODS 1 (Fin de la pobreza) destacaron pobrez, ingres, social y niñ; en el ODS 3 (Salud y Bienestar) surgieron salud, atencion, servici, pacient; mientras que en el ODS 4 (Educación de calidad) se repitieron educ, estudi, escuel, docent. Estos patrones confirman que los textos reflejan preocupaciones ciudadanas en torno a ingresos y protección social, acceso y calidad de la atención médica, y formación educativa inclusiva y equitativa.
 
 A partir de esta información, la organización puede plantear estrategias focalizadas: por ejemplo, diseñar programas que fortalezcan la protección social para hogares vulnerables (ODS 1), mejorar la cobertura de servicios de salud mental (ODS 3), e implementar planes de capacitación docente y acceso a infraestructura educativa (ODS 4). La utilidad de este análisis radica en que permite priorizar acciones basadas en evidencia ciudadana.
 
