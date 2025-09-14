@@ -279,7 +279,7 @@ A partir de esta información, la organización puede plantear estrategias focal
 
 c) Exportacion de las predicciones ubicadas en: [Predicciones en Pruebas](https://github.com/NBallen244/ProyectoBI1_Etapa1/blob/main/predicciones_multinomialNB.xlsx)
 
-d) **video explicativo**
+d) [Video Explicativo](https://drive.google.com/file/d/18TeKSGdXvLLD1tLS_9lGipyD7H9ZF3Ed/view?usp=sharing)
 
 ## Seccion 5: Aportes de Miembros del Equipo
 
