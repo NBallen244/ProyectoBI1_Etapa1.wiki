@@ -187,6 +187,22 @@ Como podemos ver, para un primer modelo, el algoritmo de árboles de decisión a
 
 ### Modelo con Bayes Ingenuos (Camilo Sanchez)
 
+#### Paso 1 — División de train/validation y preparación de conjuntos
+
+En este paso se crea un conjunto de validación a partir de la matriz TF-IDF de entrenamiento (`tfidf_df_entren`) y de las etiquetas correspondientes (`train_bd['labels']`).  
+El objetivo es contar con datos independientes para comparar modelos y calcular el **F1-score**, evitando usar el archivo de prueba que no incluye etiquetas.
+
+Se realiza un split estratificado (80/20) para mantener la proporción de clases.  
+Posteriormente, se aplica **SMOTE** únicamente sobre el subconjunto de entrenamiento, con el fin de balancear las clases minoritarias.  
+El archivo `tfidf_df_prueba` se conserva como `X_test`, ya que será utilizado únicamente al final para generar las predicciones definitivas.
+
+Las salidas de este paso son:
+- `X_train_bal`, `y_train_bal`: entrenamiento balanceado.  
+- `X_val`, `y_val`: validación sin balancear.  
+- `X_test`: conjunto sin etiquetas.
+
+
+
 ### Seccion 4: Revision de Resultados
 
 ## Seccion 5: Aportes de Miembros del Equipo
